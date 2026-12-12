@@ -1,0 +1,746 @@
+#hud {
+  --gold: #ffbf55;
+  --rare: #bdd8ff;
+  --cash: #91f9c5;
+  --ally: #64f3dc;
+  --scope: #f2faff;
+  --enemy: #ff725e;
+  --panel: #06121cd9;
+  --space: clamp(20px, 3.2vmin, 54px);
+  --edge-left: max(var(--space), env(safe-area-inset-left));
+  --edge-right: max(var(--space), env(safe-area-inset-right));
+  --edge-top: max(calc(var(--space) * .75), env(safe-area-inset-top));
+  --edge-bottom: max(var(--space), env(safe-area-inset-bottom));
+  font: 600 14px/1 var(--sans);
+  color: var(--scope);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px #010811, 0 0 8px #010811ad;
+  text-transform: uppercase;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+#hud * { box-sizing: border-box }
+#hud svg { display: block; width: 1.2em; height: 1.2em }
+#hud .side-0 { --team: var(--helion) }
+#hud .side-1 { --team: var(--umbra) }
+
+/* Both progress tracks fill from the clock. The marker is the local team. */
+.match-strip {
+  position: absolute;
+  left: 50%;
+  top: var(--edge-top);
+  transform: translateX(-50%);
+  display: grid;
+  width: min(calc(100vw - 460px), 40em);
+  grid-template-columns: minmax(0, 1fr) 22% minmax(0, 1fr);
+  text-align: center;
+  font: 600 clamp(14px, 1.7vh, 20px)/1 var(--display);
+}
+
+.match-center, .match-side { position: relative; display: flex; align-items: center }
+.match-center { flex-direction: column; padding: 0 .4em; gap: .32em }
+.match-center b { font: 600 2em/.9 var(--display); letter-spacing: .035em }
+.match-center span { font: 500 .71em/1 var(--mono); color: #d7e3ef; letter-spacing: .07em; white-space: nowrap }
+.match-center span i { font-style: normal }
+.match-account {
+  position: absolute;
+  white-space: nowrap;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  letter-spacing: .1em;
+  padding: .3em 1.35em .4em;
+  background: linear-gradient(90deg, transparent, var(--panel) 15%, var(--panel) 85%, transparent);
+}
+.match-account b { color: var(--cash); font-size: 1.25em; letter-spacing: .02em }
+.match-center::before {
+  content: "";
+  position: absolute;
+  inset: -2em -2em -.8em;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 46%, #020910df 12%, transparent 74%);
+}
+.match-side {
+  gap: .56em;
+  padding: 0 1em .16em;
+  letter-spacing: .11em;
+  background: linear-gradient(90deg, #04111eca, #04111e81), color-mix(in srgb, var(--team) 35%, transparent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 100%, 13px 100%);
+}
+.match-side.side-1 { flex-direction: row-reverse; background: linear-gradient(270deg, #04111eca, #04111e81), color-mix(in srgb, var(--team) 35%, transparent) }
+#hud .match-side svg { color: var(--team); width: 1.45em; height: 1.45em; flex: none }
+.match-side b { margin-inline-start: auto; font-size: 1.78em; letter-spacing: .005em }
+.match-side.side-1 b { margin-inline: 0 auto }
+.match-side > i { position: absolute; inset: auto 0 0; height: 3px; background: color-mix(in srgb, var(--team) 42%, transparent) }
+.match-side > i i { display: block; width: calc(100% - 24px); margin-inline: 12px; height: 100%; background: var(--team); transform-origin: right }
+.match-side.side-1 > i i { transform-origin: left }
+.match-side.is-home::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: .65em;
+  margin-inline: .4em;
+  height: .35em;
+  background-color: var(--team);
+  clip-path: polygon(0 0,100% 0,50% 100%);
+}
+
+/* Targeting marks use CSS pixels. Projection already includes camera roll. */
+.sight, .sight-lock, .route, .flight-contact, .incoming, .ore-guide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  filter: drop-shadow(0 1px 1.5px #000b);
+}
+.sight { width: clamp(52px, 8vmin, 84px) }
+#hud .sight > svg { width: 100%; height: auto }
+.sight-burst { opacity: 0 }
+.sight.is-firing { color: #ffd27b }
+.sight-hint {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + clamp(21px, 3.4vmin, 40px));
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 600 clamp(12px, 1.65vh, 18px)/1 var(--display);
+  letter-spacing: .06em;
+  color: #d3e2ef;
+  background: #05131cd1;
+  padding: .3em .6em;
+}
+.sight-hint.is-above { top: auto; bottom: calc(50% + clamp(21px, 3.4vmin, 40px)) }
+#hud.is-hitting .sight-burst { opacity: 1 }
+.sight-lock { aspect-ratio: 1; color: var(--scope); --corner: clamp(8px, 1.4vmin, 15px) }
+.sight-lock.is-hostile { color: var(--enemy) }
+.sight-lock.is-rare { color: var(--rare) }
+.sight-lock.is-hot { color: var(--gold) }
+.sight-lock > i { width: var(--corner); height: var(--corner); position: absolute; border-style: solid; border-width: 2px 0 0 2px }
+.sight-lock > :nth-child(2) { top: 0; right: 0; transform: rotate(90deg) }
+.sight-lock > :nth-child(3) { bottom: 0; right: 0; transform: rotate(180deg) }
+.sight-lock > :nth-child(4) { bottom: 0; left: 0; transform: rotate(270deg) }
+.sight-info {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 7px);
+  max-width: calc(100vw - 16px);
+  transform: translateX(clamp(8px - var(--lock-x), -50%, 100vw - var(--lock-x) - 100% - 8px));
+  background: #04101ae0;
+  white-space: nowrap;
+  font: 600 clamp(14px, 1.72vh, 20px)/1.15 var(--display);
+  letter-spacing: .07em;
+}
+.sight-info > div:first-child { display: flex; align-items: center; gap: .55em; padding: .2em .5em .3em }
+#hud .flight-contact svg, #hud .sight-info svg { display: none; color: var(--gold); stroke-width: 2 }
+#hud .sight-lock.is-mining .sight-info svg { display: block; width: 1.05em; height: 1.05em }
+#hud .flight-contact.is-mining svg {
+  display: block;
+  position: absolute;
+  width: max(16px, 130%);
+  height: auto;
+  left: calc(100% + 5px);
+  top: 50%;
+  transform: translateY(-50%);
+  fill: #09121c;
+  stroke-width: 2.3;
+  filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000);
+}
+.sight-label { max-width: 9em; overflow: hidden; text-overflow: ellipsis }
+.sight-peer { display: none }
+.sight-lock.is-peer .sight-peer { display: flex; align-items: center; gap: .3em; font-size: .9em; padding-right: .4em; border-right: 1px solid #ffc6bd73 }
+.sight-lock.is-peer .sight-label { max-width: min(13em, 38vw) }
+.sight-value, .sight-rare { color: #261700; background: var(--gold); padding: 0 .23em; text-shadow: none; letter-spacing: .01em }
+.sight-rare { color: #071330; background: linear-gradient(110deg, #709cff, var(--rare)) }
+.sight-lock:not(.is-rare) .sight-rare { display: none }
+.sight-lock.is-rare .sight-label { color: var(--rare) }
+.sight-price { color: var(--cash); font-size: 1.08em; letter-spacing: .02em }
+.sight-lock.is-protected .sight-price { color: var(--helion) }
+.sight-lock.is-hostile:not(.is-protected) .sight-price::before { content: "Bounty "; font-size: .82em; letter-spacing: .06em }
+.sight-range { color: #e3f2ff; font: 500 .76em/1 var(--mono); letter-spacing: 0 }
+.sight-tip { display: none; padding-left: .55em; border-left: 1px solid #e3f2ff66 }
+#hud.is-learning .sight-tip { display: block }
+#hud.is-learning .intro-mine { display: none }
+.sight-life { height: 3px; background: #a7cdd629 }
+.sight-life::after { content: ""; display: block; height: 100%; background: currentColor; transform: scaleX(var(--remaining)); transform-origin: left }
+.sight-lock.is-protected .sight-life::after { background: var(--helion) }
+.flight-contact { color: var(--enemy); width: clamp(11px, 1.34vh, 17px); aspect-ratio: 1 }
+.flight-contact::before { content: ""; display: block; width: 100%; height: 100%; border: 1.8px solid; transform: rotate(45deg); box-sizing: border-box }
+.flight-contact.is-ally { width: 9px; height: 9px; color: var(--ally); opacity: .85 }
+.flight-contact.is-ally::before { border-left: 0; border-top: 0 }
+.flight-contact.is-peer::after, .sight-peer::before, .flight-team li.is-peer i::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 1px #03101bc9;
+}
+.flight-contact.is-peer::after { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%) }
+.flight-contact.is-attacker > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(140% + 10px);
+  height: 85%;
+  border-inline: 2px solid currentColor;
+  filter: drop-shadow(0 0 1px #000);
+}
+#hud .flight-contact.is-attacker.is-mining svg { left: calc(120% + 8px) }
+.flight-contact.is-bonus { color: var(--gold); width: 15px; height: 12px; filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 1px #000) }
+.flight-contact.is-bonus::before { transform: none; border: 0 }
+.flight-contact.is-normal.is-chip { width: 14px; height: 9px; color: var(--scope); filter: drop-shadow(0 1px 2px #000) }
+.flight-contact.is-normal.is-chip::before {
+  border: 0;
+  transform: none;
+  background: currentColor;
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 38%, 50% 100%, 0 38%);
+}
+.bonus-mark { display: inline-block; margin-left: .25em; width: max(.92em, 14px); aspect-ratio: 6 / 5; vertical-align: middle }
+.sight-hint:not(.has-bonus) .bonus-mark { display: none }
+.flight-contact.is-bonus::before, .flight-contact.is-rare.is-bonus::after, .bonus-mark, #hud.is-tutorial .sight-lock.is-hot::after {
+  background: var(--gold);
+  clip-path: polygon(0 0,50% 33%,100% 0,100% 20%,50% 55%,0 20%,0 47%,50% 80%,100% 47%,100% 68%,50% 100%,0 68%);
+}
+.flight-contact.is-rare { width: 14px; height: 16px; filter: drop-shadow(0 1px 1px #000) drop-shadow(0 0 1px #000) }
+.flight-contact.is-rare::before, .sight-hint.has-rare .bonus-mark {
+  border: 0;
+  transform: none;
+  clip-path: polygon(52% 0,95% 27%,86% 72%,48% 100%,8% 67%,4% 29%);
+  background: conic-gradient(from 6deg at 48% 46%, #effcff 0deg 60deg, #769eff 60deg 173deg, #4776f3 173deg 291deg, #bbdcff 291deg);
+}
+.flight-contact.is-rare.is-bonus::after {
+  content: "";
+  width: 15px;
+  height: 12px;
+  position: absolute;
+  bottom: 1px;
+  left: calc(100% + 2px);
+}
+/* The open side leaves room for a second, gold mark on a blue chip.
+   The arc alone changes. The mineral and hot-zone symbols keep their value. */
+#hud:not(.is-tutorial) .flight-contact.is-chip:not(.is-normal) > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  background: conic-gradient(from 184deg, #d6efffbd 252deg, transparent 0);
+  mask-image: radial-gradient(circle closest-side, transparent 9.5px, black 10.2px 11.4px, transparent);
+}
+#hud:not(.is-tutorial) .flight-contact.is-chip.is-expiring > span {
+  background: conic-gradient(from 184deg, #fff calc(var(--chip-sweep) * 252deg), #aac6d94d 0 252deg, transparent 0);
+}
+.ore-guide {
+  color: var(--gold);
+  font: 700 clamp(13px, 1.8vmin, 20px)/1 var(--display);
+  padding: .12em .25em;
+  background: #05131cb5;
+}
+.ore-guide i { position: absolute; inset: 0; transform: rotate(var(--bearing)) }
+#hud .ore-guide svg { position: absolute; left: 50%; top: 50%; width: 1.55em; height: auto; transform: translate(-50%, -140%); stroke-width: 2.7 }
+.incoming > i {
+  position: absolute;
+  width: clamp(45px, 8vh, 84px);
+  height: 15px;
+  background: var(--enemy);
+  clip-path: polygon(0 100%, 26% 25%, 50% 0, 74% 25%, 100% 100%, 74% 65%, 50% 55%, 26% 65%);
+  transform: translate(-50%, clamp(-190px, max(-20vh, -41vw), -72px));
+}
+#hud::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse, transparent 47%, #f643183a);
+  opacity: 0;
+  transition: opacity .3s;
+  z-index: -1;
+}
+#hud.is-hit::after { opacity: 1; transition-duration: .04s }
+.route { text-align: center; color: var(--gold); font: 600 clamp(13px, 1.7vh, 19px)/1 var(--display); letter-spacing: .07em }
+.route.is-return { color: var(--helion) }
+.route.is-forward i, .route.is-zone:not(.is-edge) i, .route:not(.is-zone) .route-action { display: none }
+/* Keep the bearing for a pilot who can already mine a bonus. */
+.sight-lock.is-hot:not([hidden]) ~ .route .route-action,
+.route.is-reference .route-action { display: none }
+.route.is-return.is-forward div::before { content: ""; width: .56em; height: .56em; border: 1.5px solid; transform: rotate(45deg); margin-right: .25em }
+.route div { display: flex; gap: .5em; align-items: center; background: #030e17b5; padding: .3em .55em; white-space: nowrap }
+.route b { font: 500 .8em/1 var(--mono); letter-spacing: 0 }
+.route i { display: block; margin: auto auto .5em; width: 1.1em; height: 1.1em; transform: rotate(45deg); border: 2px solid }
+.route.is-edge { display: flex; align-items: center; background: #030e17d9; padding-left: .4em }
+.route.is-edge div { background: none }
+.route.is-edge i {
+  margin: 0;
+  width: 1.24em;
+  height: 1.24em;
+  border: 0;
+  background: currentColor;
+  transform: rotate(var(--bearing));
+  clip-path: polygon(50% 0, 94% 80%, 62% 65%, 62% 100%, 38% 100%, 38% 65%, 6% 80%);
+}
+
+/* Ship instruments */
+.flight-vitals, .flight-nav {
+  position: absolute;
+  bottom: var(--edge-bottom);
+  font: 600 clamp(13px, 1.7vmin, 19px)/1 var(--display);
+}
+.flight-vitals { left: var(--edge-left); width: 17em; display: grid; gap: .38em }
+.flight-vitals::before, .flight-nav::before {
+  content: "";
+  position: absolute;
+  inset: -3em -4em -4em -5em;
+  z-index: -1;
+  background: radial-gradient(ellipse 50% 50%, #030c18ce 27%, transparent);
+}
+.flight-readout { display: flex; align-items: center; gap: .35em; margin-bottom: .14em }
+.flight-readout > b { font-size: 2.55em; line-height: .9; font-weight: 600 }
+.flight-readout small { font: 500 .82em/1 var(--mono); margin-right: auto; align-self: flex-end; color: var(--soft); margin-bottom: .18em }
+.flight-readout > span { display: flex; align-items: center; gap: .27em; font-size: 1.22em; margin-left: .4em }
+#hud .flight-readout svg { width: 1em; height: 1em }
+.flight-readout > span:last-of-type { color: var(--gold) }
+.flight-meter { display: grid; align-items: center; grid-template-columns: 1.4em 3.8em 1fr 2.85em; gap: .2em; letter-spacing: .08em }
+.meter-shield { color: var(--helion) }
+.meter-boost { color: var(--gold) }
+#hud.is-boosting .meter-boost { color: #ffedc4 }
+#hud.is-critical .meter-hull { color: var(--enemy) }
+.flight-meter > i {
+  height: .54em;
+  background: #1d303bc4;
+  transform: skewX(-17deg);
+  mask-image: repeating-linear-gradient(90deg, black 0, black calc(10% - 1.8px), transparent calc(10% - 1.8px), transparent 10%);
+}
+.flight-meter > i i { display: block; background: currentColor; height: 100%; transform-origin: left }
+.flight-meter b { font: 500 .93em/1 var(--mono); text-align: right; letter-spacing: 0 }
+.flight-nav { display: flex; align-items: end; gap: .7em; right: var(--edge-right) }
+.flight-location { text-align: right; margin-bottom: .5em; letter-spacing: .1em }
+.flight-location span { display: block; font-size: 1.2em }
+.flight-location b { display: block; margin-top: .5em; font: 500 .81em/1 var(--mono); color: var(--gold); letter-spacing: .035em }
+.flight-location .flight-bonus { color: var(--soft) }
+.flight-bonus em { font-style: normal; color: var(--team) }
+.flight-location b.has-bearing { position: relative; padding-right: 1.8em }
+.flight-location b.has-bearing::after {
+  content: "";
+  position: absolute;
+  right: .15em;
+  top: -.1em;
+  width: 1.2em;
+  height: 1.2em;
+  background: currentColor;
+  clip-path: polygon(50% 0, 96% 100%, 50% 78%, 4% 100%);
+  transform: rotate(var(--bearing));
+}
+#hud.over-bonus .flight-location span { color: var(--gold) }
+.flight-radar { position: relative; width: 9.5em; aspect-ratio: 1; border-radius: 100%; background: radial-gradient(ellipse, #0521358c 0 67%, transparent 68%); color: #cee9ff82 }
+#hud .flight-radar svg:first-child, .flight-radar canvas { position: absolute; width: 100%; height: 100%; inset: 0 }
+#hud .flight-radar svg:last-child { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: white; fill: #112233; width: .95em; height: .95em; filter: drop-shadow(0 0 1px black) }
+
+/* Guidance, cash receipts and relaunch */
+.flight-intro, .flight-prompt, .flight-warning, .flight-reward, .flight-recap {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 1.15em;
+  background: linear-gradient(90deg, transparent, var(--panel) 12%, var(--panel) 88%, transparent);
+  padding: .65em 2em;
+  letter-spacing: .07em;
+  font: 600 clamp(14px, 1.8vmin, 19px)/1 var(--display);
+}
+.flight-intro, .flight-prompt { bottom: calc(var(--edge-bottom) - .55em) }
+.flight-intro span { display: flex; align-items: center; gap: .38em }
+.flight-intro kbd { font: 500 .75em/1 var(--mono); letter-spacing: .01em; padding: .3em .35em; border: 1px solid #cae0f987; border-radius: 3px; background: #0e2230a8 }
+.flight-prompt { color: var(--scope); font-size: clamp(16px, 2vmin, 22px) }
+.flight-warning { top: 64%; color: var(--enemy); font-weight: 700 }
+.flight-warning.is-safe { color: var(--helion) }
+.flight-warning:is(.is-safe, .is-impact) {
+  left: var(--edge-left);
+  bottom: calc(var(--edge-bottom) + 8.85em);
+  top: auto;
+  transform: none;
+  font-size: clamp(13px, 1.7vmin, 19px);
+  padding: .3em .6em;
+  border-left: 2px solid;
+  background: #05131cb5;
+}
+#hud.is-cockpit .flight-warning:is(.is-safe, .is-impact) { top: calc(var(--edge-top) + 62px); bottom: auto }
+.flight-reward {
+  top: max(16%, 91px);
+  flex-direction: column;
+  gap: .3em;
+  padding-block: .3em;
+  font-size: clamp(16px, 2vmin, 25px);
+}
+.flight-reward > div { display: flex; align-items: center; gap: .48em }
+.flight-reward > div:not(:first-child) { font-size: .9em }
+.flight-reward b { font-size: 1.45em; color: var(--cash); letter-spacing: .01em }
+.flight-reward strong { color: var(--soft); font-weight: 600; font-size: .92em; letter-spacing: .04em; max-width: 13em; overflow: hidden; text-overflow: ellipsis }
+.flight-reward strong:empty { display: none }
+.flight-reward small { font-size: .86em; letter-spacing: .04em; color: var(--soft) }
+.flight-reward [data-source="bounty"] span { color: #ff9587 }
+.flight-reward [data-source="mine"] span { color: var(--gold) }
+#hud:not(.is-quiet) :is(.match-account, .flight-reward > div:first-child) b {
+  transition: color .32s ease, text-shadow .32s ease;
+}
+#hud.has-gain:not(.is-quiet) :is(.match-account, .flight-reward > div:first-child) b {
+  color: #fff;
+  text-shadow: 0 0 .45em var(--cash), 0 1px 2px #020d13;
+  transition-duration: 0s;
+}
+#hud:not(.is-quiet) .flight-reward { animation: cash-in .12s ease-out }
+@keyframes cash-in { from { opacity: 0; transform: translate(-50%, 5px) } }
+.flight-recap { top: max(14%, 90px); max-width: 95vw; gap: .75em; padding: .45em 1.15em; color: var(--soft); letter-spacing: .04em }
+.flight-recap span { overflow: hidden; text-overflow: ellipsis }
+.flight-recap b { color: var(--cash); font-weight: 600 }
+.flight-recap b:empty { display: none }
+.flight-loss { display: none }
+#hud.is-down .flight-action > :not(.flight-reward),
+#hud.is-scores .flight-action, #hud.is-scores .match-strip { display: none }
+#hud.is-down:not(.is-scores) .flight-loss {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, #180900ad, transparent 65%);
+  text-align: center;
+}
+#hud .flight-loss svg { width: 38px; height: 38px; color: var(--enemy) }
+.flight-loss h2 { font: 700 clamp(38px, 6vh, 76px)/1 var(--display); letter-spacing: .08em; margin: .25em auto }
+.flight-loss p { font: 600 clamp(14px, 1.9vh, 23px)/1 var(--sans); letter-spacing: .1em; margin: 0 0 1.8em; max-width: 90vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.flight-loss > div { color: var(--soft); font: 500 14px/1 var(--mono) }
+.flight-loss b { color: var(--scope) }
+
+/* The real cockpit has its own instruments. Preserve slim backup gauges. */
+#hud.is-cockpit .flight-radar, #hud.is-cockpit .flight-readout { display: none }
+#hud.is-cockpit .flight-vitals, #hud.is-cockpit .flight-nav { bottom: auto; top: calc(var(--edge-top) + .25em); font-size: 13px }
+#hud.is-cockpit .flight-vitals { width: 14em }
+#hud.is-cockpit .flight-nav::before, #hud.is-cockpit .flight-vitals::before { inset: -3em }
+
+/* Roster appears only while the pilot holds Tab or the standings button. */
+.flight-board {
+  --line-height: clamp(12px, 3.8vh, 37px);
+  --side-padding: max(2vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: #020914dc;
+  backdrop-filter: blur(7px);
+  padding-inline: var(--side-padding);
+  font-size: clamp(11px, min(1.84vh, 1.95vw), 19px);
+  text-shadow: none;
+  z-index: 3;
+}
+.flight-board > div, .flight-board h2 { display: flex; width: min(100%, 1140px); gap: min(2vw, 28px) }
+.flight-board h2 {
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 .45em;
+  font: 700 2em/1 var(--display);
+  letter-spacing: .06em;
+}
+.flight-board h2 span { font: 500 .46em/1 var(--mono); color: var(--soft) }
+.flight-team { flex: 1; min-width: 0 }
+.flight-team h3 { display: flex; gap: .55em; align-items: center; margin: 0 0 .3em; padding: .3em .6em; background: color-mix(in srgb, var(--team) 13%, transparent); border-inline-start: 3px solid; font: 600 1.5em/1 var(--display); letter-spacing: .05em; color: var(--team) }
+.team-mined { margin-left: auto; white-space: nowrap; color: var(--soft); font: 600 .59em/1 var(--display); letter-spacing: .04em }
+.team-total { margin-left: .1em; letter-spacing: .01em }
+.flight-team > div, .flight-team li {
+  display: grid;
+  grid-template-columns: 1.65em minmax(0, 1fr) 2em 4.9em 3.2em 2.9em 2.9em 5.2em;
+  height: var(--line-height);
+  align-items: center;
+  text-align: center;
+}
+.flight-team > div { color: var(--soft); font: 600 1em/1 var(--display); letter-spacing: .05em }
+.flight-team > div span { font-size: .95em }
+.flight-team ol { padding: 0; margin: 0 }
+.flight-team li { font: 600 1em/1 var(--sans); text-transform: none }
+.flight-team li:nth-child(odd) { background: #d3e8ff09 }
+.flight-team li b, .flight-team li i, .flight-team li small { font: 500 .78em/1 var(--mono); text-transform: uppercase; color: var(--soft) }
+.flight-team li span:nth-child(2), .flight-team > div span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; line-height: 1.2 }
+.flight-team strong { color: var(--team); text-align: right; padding-right: .4em }
+.flight-team li.is-away { color: #b6bfcf99 }
+.flight-team li.is-peer span:nth-child(2) { padding-right: 8px }
+.flight-team li.is-peer i::before { position: absolute; right: calc(100% + 2px); top: calc(50% - 2px) }
+.flight-team li.is-peer i {
+  position: relative;
+  font: 700 .88em/1.2 var(--display);
+  color: color-mix(in srgb, var(--team) 72%, white);
+  background: color-mix(in srgb, var(--team) 15%, transparent);
+}
+.flight-team li.is-local { background: var(--team); color: var(--ink) }
+.flight-team li.is-local * { color: var(--ink) }
+.flight-board p {
+  margin: 1.2em 0 0;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  gap: 1em;
+  color: var(--helion);
+  font: 600 max(12px, 1em)/1.2 var(--display);
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.flight-board p.is-alert { color: #ff9587 }
+.flight-board p span { overflow: hidden; text-overflow: ellipsis }
+.flight-board p b { color: var(--scope); font-weight: 600 }
+.flight-board p b:empty { display: none }
+.flight-board p [data-hud="rules"] { font: 500 .9em/1 var(--mono); color: var(--soft) }
+@media (max-width: 1080px), (max-height: 520px) {
+  .flight-board p [data-hud="rules"] { display: none }
+}
+
+/* Keep real buttons for touch. Their children cannot take pointer capture. */
+.flight-touch { display: none }
+#hud.is-touch .flight-touch { display: block }
+#hud.is-scores .flight-touch { opacity: 0 }
+#hud.is-scores .flight-touch button:not([data-flight="scores"]) { pointer-events: none }
+.flight-touch button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  background: #0717258c;
+  border: 1px solid #e8f7ff6b;
+  color: var(--scope);
+  border-radius: 100%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  line-height: 1;
+  font: 600 13px/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  text-shadow: 0 0 4px #010817;
+}
+.flight-touch button * { pointer-events: none }
+#hud .flight-touch button svg { width: 21px; height: 21px }
+.flight-touch [data-flight="pause"], .flight-touch [data-flight="view"], .flight-touch [data-flight="scores"] { top: var(--edge-top); right: var(--edge-right) }
+.flight-touch [data-flight="view"] { right: calc(var(--edge-right) + 52px) }
+.flight-touch [data-flight="scores"] { left: var(--edge-left) }
+.flight-stick, .flight-triggers {
+  --stick: clamp(92px, 22vmin, 130px);
+  position: absolute;
+  bottom: var(--edge-bottom);
+  width: var(--stick);
+  height: var(--stick);
+}
+.flight-stick { left: var(--edge-left) }
+.flight-triggers { right: var(--edge-right) }
+.flight-touch [data-flight="move"] {
+  width: 100%;
+  height: 100%;
+  border-color: #e8f7ff79;
+  background: linear-gradient(90deg, transparent 49.5%, #c3e6ff47 50%, transparent 50.5%), linear-gradient(transparent 49.5%, #c3e6ff47 50%, transparent 50.5%), #061a275c;
+}
+.flight-touch [data-flight="move"] i { width: calc(.46 * var(--stick)); aspect-ratio: 1; border-radius: 100%; background: #d6f1ff70; border: 1px solid #edfbff; transform: translate(var(--move-x, 0), var(--move-y, 0)) }
+.flight-touch [data-flight="boost"] { left: 18%; bottom: calc(100% + 6px); color: var(--gold); border-color: var(--gold); width: 60px; height: 60px }
+.flight-touch [data-flight="up"] { left: calc(100% + 8px); bottom: 52% }
+.flight-touch [data-flight="down"] { left: calc(100% + 8px); top: 52% }
+.flight-touch [data-flight="cutter"] { right: 3%; bottom: 1%; color: #ffe2a1; border-color: var(--gold); width: 76px; height: 76px; background: #5a3109a8 }
+.flight-touch [data-flight="pulse"] { right: 68%; bottom: 60%; width: 66px; height: 66px; background: #6017109d; border-color: var(--enemy) }
+#hud .flight-touch button[data-pressed] { background-color: #dcfcff83; border-color: white; color: white; box-shadow: inset 0 0 16px #94daffeb }
+
+/* Move the instruments above the sticks on narrow or touch displays. */
+@media (max-width: 1170px), (max-aspect-ratio: 7/5) {
+  .flight-intro > span:nth-last-child(-n+2) { display: none }
+  .flight-meter { grid-template-columns: 1.35em 3.7em 1fr 2.7em }
+  .flight-vitals { width: 15em; font-size: 13px }
+  .flight-nav { font-size: 13px }
+  .flight-radar { width: 8em }
+  .flight-location { font-size: 12px }
+  .flight-location b { letter-spacing: 0 }
+  .flight-team > div, .flight-team li { grid-template-columns: 1.65em minmax(0, 1fr) 1.9em 3.2em 2.9em 2.9em 5.2em }
+  .flight-team small { display: none }
+}
+@media (min-width: 951px) and (max-width: 1160px) {
+  .match-strip { font-size: 14px }
+  .match-side > span { display: none }
+}
+@media (max-width: 950px) {
+  #hud { --space: 16px }
+  .match-strip { width: min(520px, 92vw); font-size: 13px }
+  .match-side { padding-inline: 1em; gap: .45em }
+  .flight-intro { font-size: 13px; gap: .75em; padding-inline: 1em }
+  .flight-location { position: absolute; bottom: calc(100% + .4em); right: 0; min-width: max-content }
+  .flight-radar { width: 7em }
+  #hud.is-cockpit .flight-location { position: static }
+  #hud.is-cockpit .flight-vitals, #hud.is-cockpit .flight-nav { top: calc(var(--edge-top) + 45px) }
+  #hud.is-cockpit .flight-warning:is(.is-safe, .is-impact) { top: calc(var(--edge-top) + 109px) }
+  .flight-prompt { font-size: 14px }
+}
+@media (max-width: 720px), (max-height: 520px) {
+  #hud { --space: 12px }
+  .match-strip { font-size: 12px; width: min(438px, 92vw) }
+  .match-side { letter-spacing: .06em; padding-inline: .92em }
+  .match-side b { font-size: 1.62em }
+  .match-center span { font-size: 9px; letter-spacing: 0 }
+  .sight-info { font-size: 12px }
+  .sight-info > div:first-child { gap: .3em }
+  .sight-label { max-width: 7.5em }
+  .sight-value { font-size: 12px }
+  .sight-lock.is-peer .sight-label { max-width: min(11em, 35vw) }
+  .flight-vitals, #hud.is-cockpit .flight-vitals { font-size: 12px; width: 12em }
+  .flight-readout > b { font-size: 2em }
+  .flight-readout > span { font-size: 1em }
+  .flight-meter { grid-template-columns: 1.2em 1fr 2.9em }
+  .flight-meter span { display: none }
+  .flight-meter > i { height: .42em }
+  .flight-nav { font-size: 12px }
+  .flight-intro > span:nth-child(4) { display: none }
+  .flight-intro, .flight-prompt { padding-inline: 1em; font-size: 13px }
+  .flight-board { font-size: clamp(10px, 1.88vh, 13px) }
+  .flight-team > div, .flight-team li { grid-template-columns: minmax(0, 1fr) 1.9em 2.45em 2.1em 2.1em 5.2em; padding-inline: 2px }
+  .flight-team > div { letter-spacing: .01em }
+  .flight-team > div span { font-size: .88em }
+  .flight-team > div b, .flight-team li b, .flight-team small { display: none }
+}
+@media (max-width: 570px) {
+  .match-side > span { display: none }
+  .match-side { gap: 0; padding-inline: .8em }
+  .match-center span i { display: none }
+  .flight-location { position: static; margin-bottom: 0 }
+  .flight-radar { display: none }
+  .flight-intro, .flight-prompt { bottom: calc(var(--edge-bottom) + 10em) }
+  .flight-reward { font-size: clamp(12px, 3.8vw, 16px); padding-inline: 1em }
+  #hud.is-cockpit .flight-reward { top: calc(var(--edge-top) + 128px) }
+  .flight-board { font-size: clamp(10px, 2.8vw, 14px) }
+  .flight-team h3 { padding: .3em }
+  #hud.is-cockpit .flight-vitals, #hud.is-cockpit .flight-nav { top: calc(var(--edge-top) + 60px) }
+}
+@media (max-width: 620px) and (max-height: 500px) {
+  .sight-lock.is-peer .sight-label { max-width: 7em }
+  .flight-location b { letter-spacing: -.025em }
+  /* The portrait offset would place these prompts over the sight. */
+  .flight-intro, .flight-prompt { bottom: var(--edge-bottom) }
+}
+@media (max-width: 340px) {
+  #hud .flight-vitals, #hud.is-cockpit .flight-vitals { width: 10.6em }
+  #hud .flight-location b { letter-spacing: -.025em }
+}
+@media (max-width: 570px) and (min-height: 521px) {
+  .flight-board { --line-height: min(1.95vh, 2.15em); font-size: clamp(10px, 1.77vh, 14px) }
+  .flight-board > div { flex-direction: column; gap: .65em }
+  .flight-board h2 { font-size: 1.5em }
+  .flight-board p { margin-top: .35em; min-height: 1.2em; gap: .55em }
+  .flight-board p:not(.is-alert) b { display: none }
+  .flight-team h3 { font-size: 1.3em; padding-block: .22em; margin-bottom: .15em }
+}
+@media (max-height: 520px) {
+  .flight-board { --line-height: 3.95vh; font-size: clamp(10px, 3.2vh, 13px) }
+  .flight-board h2 { display: none }
+  .flight-board p { margin-top: .35em; min-height: 1.2em }
+  .flight-team h3 { font-size: 1.25em; padding-block: .2em }
+  .flight-reward { font-size: 14px; top: calc(var(--edge-top) + 60px); padding: 0 1em }
+  .flight-warning { padding-block: .25em; top: 71% }
+}
+#hud.is-touch .flight-vitals, #hud.is-touch .flight-nav {
+  top: calc(var(--edge-top) + 53px);
+  bottom: auto;
+  font-size: 12px;
+}
+#hud.is-touch .flight-vitals { width: 11em; gap: .23em }
+#hud.is-touch .flight-meter { grid-template-columns: 1.2em 1fr 2.9em }
+#hud.is-touch .flight-meter span, #hud.is-touch .flight-readout, #hud.is-touch .flight-radar { display: none }
+#hud.is-touch .flight-location { position: static }
+#hud.is-touch .flight-warning:is(.is-safe, .is-impact) { top: calc(var(--edge-top) + 105px); bottom: auto; font-size: 12px }
+#hud.is-touch .flight-prompt { font-size: 13px; padding-inline: 1em; bottom: var(--edge-bottom) }
+@media (max-width: 648px) {
+  #hud.is-touch .match-strip { width: min(350px, calc(100vw - 165px)); left: calc(50% - 25px); top: var(--edge-top); font-size: 11px; grid-template-columns: 1fr 58px 1fr }
+  #hud.is-touch .match-side span { display: none }
+  #hud.is-touch .match-side { padding-inline: 9px }
+  #hud.is-touch .match-center span { font-size: 10px; letter-spacing: 0 }
+  #hud.is-touch .match-center span i { display: none }
+  #hud.is-touch .match-center b { font-size: 1.6em }
+  #hud.is-touch .match-side b { font-size: 1.57em }
+  #hud.is-touch .flight-stick { --stick: 92px }
+  #hud.is-touch .flight-triggers { --stick: 93px }
+  #hud.is-touch .flight-prompt { top: calc(var(--edge-top) + 113px); bottom: auto }
+  #hud.is-touch .flight-reward { top: calc(var(--edge-top) + 128px) }
+  #hud.is-touch .flight-prompt:not([hidden]) ~ .flight-reward { margin-top: 30px }
+}
+@media (max-width: 428px) {
+  #hud.is-touch .match-strip { width: calc(100vw - 120px); left: 50%; grid-template-columns: 1fr 54px 1fr }
+  #hud.is-touch:not(.is-tutorial) [data-flight="view"] { right: var(--edge-right); top: auto; bottom: calc(var(--edge-bottom) + 144px) }
+  #hud.is-touch .match-side { padding-inline: 10px }
+  #hud.is-touch .match-side svg { display: none }
+  #hud.is-touch .match-side b { margin-inline: auto; color: var(--team); font-size: clamp(14px, 4.5vw, 18px) }
+}
+@media (max-width: 430px) and (orientation: portrait) {
+  /* Keep the middle of the physical cockpit display visible while banking. */
+  .flight-touch [data-flight="pulse"] { right: 34%; bottom: 96% }
+}
+@media (max-width: 648px) and (max-height: 500px) {
+  #hud.is-touch .flight-prompt { bottom: var(--edge-bottom); top: auto }
+  #hud.is-touch .flight-reward { top: calc(var(--edge-top) + 55px); font-size: 12px }
+  #hud.is-touch .flight-prompt:not([hidden]) ~ .flight-reward { margin-top: 0 }
+  #hud.is-touch .route.is-zone { font-size: 11px; letter-spacing: .04em }
+}
+
+@media (max-width: 900px), (max-height: 540px) {
+  .flight-reward > div { display: grid; grid-template-columns: auto auto; justify-items: center; gap: .12em .46em }
+  .flight-reward strong { grid-column: 1 / -1; max-width: 17em }
+  .flight-reward > div:not(:first-child):not([data-source="bounty"]) strong { display: none }
+}
+/* Keep cash receipts clear of the return marker and the target label. */
+#hud .flight-reward.is-aside { left: 22% }
+#hud.is-touch .flight-reward.is-aside { top: max(16%, 136px) }
+@media (max-width: 959px), (max-height: 540px) {
+  #hud .flight-reward.is-aside, #hud.is-touch .flight-reward.is-aside { left: 50%; top: 69%; margin-top: 0 }
+}
+@media (max-width: 769px) and (min-height: 501px) {
+  .flight-recap { top: 59%; font-size: 13px; letter-spacing: .01em }
+}
+@media (max-width: 648px) and (min-height: 501px) {
+  #hud .flight-reward.is-aside, #hud.is-touch .flight-reward.is-aside { top: 64%; padding-block: 0 }
+  #hud .flight-reward.is-aside:not([hidden]) ~ .flight-warning:not(.is-safe, .is-impact) { top: 58% }
+}
+@media (max-height: 420px) {
+  #hud .route.is-return:not([hidden]) ~ .flight-reward, #hud .flight-reward.is-aside,
+  #hud.is-touch .flight-reward.is-aside { top: auto; bottom: calc(var(--edge-bottom) + 36px) }
+}
+@media (max-height: 540px) {
+  #hud .flight-reward.is-aside:not([hidden]) ~ .flight-warning:not(.is-safe, .is-impact) {
+    top: auto;
+    bottom: var(--edge-bottom);
+  }
+}
+@media (max-height: 500px), (min-width: 770px) and (max-height: 540px) {
+  .flight-recap { top: auto; bottom: calc(var(--edge-bottom) + 35px); font-size: 13px }
+}
+@media (max-width: 648px) and (max-height: 500px) {
+  .flight-recap { flex-direction: column; gap: .3em; font-size: 12px; max-width: min(230px, 85vw) }
+}
+@media (max-width: 648px) and (min-height: 501px) and (max-height: 740px) {
+  #hud .route.is-return:not([hidden]) ~ .flight-reward { top: 66%; margin-top: 0; padding-block: 0 }
+}
+/* The pilot can still earn an assist during the return countdown. */
+#hud.is-down .flight-action .flight-reward {
+  left: 50%;
+  top: max(16%, 92px);
+  bottom: auto;
+  margin: 0;
+  z-index: 1;
+}
+#hud.is-down .flight-reward strong, #hud.is-down .flight-reward small { display: none }
+@media (max-height: 520px) {
+  #hud.is-down .flight-action .flight-reward { top: calc(var(--edge-top) + 60px); flex-direction: row; font-size: 13px; gap: 1.35em }
+  #hud.is-down .flight-loss { padding-top: 62px }
+  #hud.is-down .flight-loss p { max-width: 43vw }
+}

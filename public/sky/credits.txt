@@ -1,0 +1,28 @@
+BELTBREAKERS · Sky texture credits
+
+weather.webp
+Earth Clouds, Solar System Scope, based on NASA Blue Marble imagery
+https://www.solarsystemscope.com/textures/
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+The game uses a smaller WebP version of the 8K cloud map. It projects
+cloud density at several scales onto Nysa, with custom light and shadow.
+
+galaxy.webp
+Deep Star Maps 2020, NASA/Goddard Space Flight Center Scientific
+Visualization Studio. Gaia DR2 data from ESA/Gaia/DPAC.
+https://svs.gsfc.nasa.gov/4851/
+The game uses a gamma-encoded WebP version of the Milky Way background
+in galactic coordinates. The shader changes the color and brightness.
+
+lunar.webp
+CGI Moon Kit, NASA's Scientific Visualization Studio
+LRO camera data from Arizona State University and laser altimeter data from NASA
+https://svs.gsfc.nasa.gov/4720/
+The game uses the 1K color map in WebP format with a custom material.
+
+NASA media guidelines
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+The game depicts a fictional planetary system. The source organizations
+have no role in the game and do not endorse it.

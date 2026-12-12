@@ -1,0 +1,154 @@
+/* Replace live standings with a single task. The ship still has its own gauges. */
+#hud.is-tutorial .match-strip, #hud.is-tutorial .flight-radar,
+#hud.is-tutorial .flight-readout > span, #hud.is-tutorial [data-flight="scores"] { display: none }
+#hud.is-tutorial .route.is-hostile { color: var(--enemy) }
+#hud.is-tutorial .sight-lock.is-hot::after {
+  content: "";
+  position: absolute;
+  width: clamp(15px, 2.4vmin, 22px);
+  aspect-ratio: 6 / 5;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#hud.is-tutorial .flight-contact.is-combat { color: var(--helion) }
+#hud.is-tutorial .flight-contact.is-normal,
+#hud.is-tutorial .flight-contact.is-chip,
+#hud.is-tutorial .lesson[data-stage="chip"] ~ .flight-action .route,
+#hud.is-tutorial .lesson[data-stage="mine"] ~ .flight-action .route { color: var(--scope) }
+
+.lesson {
+  --signal: var(--helion);
+  position: absolute;
+  top: var(--edge-top);
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+  display: flex;
+  gap: .45em;
+  width: clamp(564px, 76vh, 746px);
+  font: 600 clamp(15px, 1.92vh, 20px)/1.2 var(--sans);
+}
+.lesson[data-stage="hot"], .lesson[data-stage="done"] { --signal: var(--gold) }
+.lesson-brief {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(90deg, #041320dd, #05131ff2 50%, #041320dd);
+  text-align: center;
+  padding: .5em 1em .82em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, .64em 100%, 0 calc(100% - .64em));
+}
+.lesson-brief::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--signal) calc(20% * var(--step)), #88c4e251 0);
+  mask-image: repeating-linear-gradient(90deg, black 0, black calc(20% - 3px), transparent calc(20% - 3px), transparent 20%);
+}
+.lesson-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #b7cbdc;
+  font: 500 .78em/1.2 var(--mono);
+  letter-spacing: .022em;
+}
+.lesson-header b { color: white; font-weight: inherit }
+.lesson-header > span:nth-child(2) { color: var(--signal) }
+.lesson-header > span:last-child b { color: var(--cash); font-size: 1.23em }
+.lesson-rare { color: var(--rare) }
+.lesson:not([data-stage="hot"]) .lesson-rare { display: none }
+.lesson-task {
+  font: 600 1.58em/1.16 var(--display);
+  text-transform: none;
+  padding: .12em 0 .24em;
+  color: #fff;
+}
+.lesson.is-result .lesson-task { color: var(--signal) }
+.lesson-action { color: #e3eef8; text-transform: none; line-height: 1.35 }
+.lesson kbd {
+  display: inline-block;
+  padding: .18em .34em;
+  border-radius: 3px;
+  font: 500 .89em/1.05 var(--mono);
+  color: #f5fcff;
+  background: #193444;
+  border: 1px solid #c0e0ee78;
+  text-shadow: none;
+}
+.lesson-tools { display: grid; grid-template-rows: 1fr 1fr; gap: .3em }
+.lesson-tools button {
+  color: var(--scope);
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  padding: 0 .85em;
+  background: #061521d9;
+  border: 1px solid #c1e3ff42;
+  font: 600 .94em/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .055em;
+}
+.lesson-tools button * { pointer-events: none }
+.lesson-tools small {
+  display: block;
+  margin-top: .13em;
+  color: var(--helion);
+  font-size: max(11px, .75em);
+  font-weight: 500;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+.lesson-tools button:is(:hover, :focus-visible) { border-color: var(--helion); background: #103249ed }
+#hud.is-touch .lesson-tools kbd { display: none }
+#hud.is-touch .lesson-tools button { min-width: 44px; min-height: 44px; justify-content: center }
+#hud.is-tutorial .lesson[data-control="cutter"] ~ .flight-touch [data-flight="cutter"],
+#hud.is-tutorial .lesson[data-control="pulse"] ~ .flight-touch [data-flight="pulse"],
+#hud.is-tutorial .lesson[data-control="boost"] ~ .flight-touch [data-flight="boost"] {
+  outline: 2px solid #edfbffed;
+  outline-offset: 3px;
+}
+@media (max-width: 1140px), (max-height: 600px) {
+  #hud.is-tutorial.is-cockpit .flight-vitals, #hud.is-tutorial.is-cockpit .flight-nav,
+  #hud.is-tutorial.is-touch .flight-vitals, #hud.is-tutorial.is-touch .flight-nav { display: none }
+  .lesson { width: min(568px, calc(100vw - 40px)); font-size: 14px }
+}
+@media (max-width: 1240px), (max-height: 600px) {
+  .lesson-header > span:first-child > span { display: none }
+}
+@media (max-width: 800px), (max-height: 520px) {
+  #hud.is-tutorial .flight-vitals, #hud.is-tutorial .flight-nav { display: none }
+  .lesson { width: auto; inset-inline: var(--edge-left) var(--edge-right); transform: none; justify-content: center; font-size: 13px }
+  .lesson-brief { flex: 0 1 420px; padding: 5px 10px 9px }
+  .lesson-tools { position: absolute; top: 0; left: 0; font-size: 14px }
+  .lesson-tools button { padding: .3em .65em }
+  .lesson-header { font-size: 11px }
+  .lesson-task { font-size: 19px }
+}
+@media (min-width: 530px) and (max-width: 800px), (min-width: 530px) and (max-height: 520px) {
+  .lesson { padding-inline: 108px }
+  #hud:not(.is-touch) .lesson { padding-inline: 128px }
+  #hud.is-touch .lesson-tools { font-size: 13px; grid-template-rows: 44px 44px }
+  .lesson-task { font-size: clamp(16px, 3.08vw, 21px) }
+  .lesson-brief { padding-inline: .5em }
+}
+@media (max-height: 410px) {
+  .lesson-brief { padding-block: 3px 6px }
+  .lesson-task { padding: .08em 0 }
+  .lesson-header { font-size: 10px }
+}
+@media (max-width: 620px) {
+  .lesson-boost, .lesson-mouse { display: none }
+}
+@media (max-width: 529px) {
+  .lesson { padding-top: 52px }
+  .lesson-tools { display: flex }
+}
+@media (max-width: 375px) {
+  .lesson-task { font-size: 18px }
+  .lesson-tools { font-size: 13px }
+}

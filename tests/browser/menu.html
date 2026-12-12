@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu test</title>
+</head>
+<body>
+  <div id="menu"></div>
+  <script type="module">
+    import '../../src/base.css'
+    import { Career } from '../../src/economy'
+    import { loadPreferences, savePreferences } from '../../src/preferences'
+    import { Menu } from '../../src/ui/menu'
+
+    // Exercise the menus and browser storage without starting WebGL or joining a room.
+    const prefs = loadPreferences()
+    const career = new Career()
+    window.menuCareer = career
+    window.readySignals = []
+    const menu = new Menu(document.getElementById('menu'), {
+      ...prefs, career,
+      get firstFlight() { return !prefs.tutorialSeen },
+      onTutorial(profile) {
+        window.practiceShip = profile.ship
+        menu.hide()
+      },
+      onTutorialSeen() {
+        prefs.tutorialSeen = true
+        savePreferences(prefs)
+      },
+      onTutorialExit() { window.practiceShip = null },
+      onLaunch(mode, profile, code) {
+        window.matchRequest = { mode, profile, code }
+        menu.hide()
+      },
+      onResume() { menu.hide() },
+      onRestartStep() { menu.hide() },
+      onName(name) {
+        prefs.name = name
+        savePreferences(prefs)
+      },
+      onSettings(next) {
+        Object.assign(prefs.settings, next)
+        savePreferences(prefs)
+      },
+      onStart() { menu.hide() },
+      onRematch() { menu.hide() },
+      onReady(value) { window.readySignals.push(value) },
+      onLeave() { menu.home() },
+      sound() {},
+    })
+    window.menuUI = menu
+    menu.home()
+  </script>
+</body>
+</html>

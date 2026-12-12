@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flight controls test</title>
+</head>
+<body>
+  <canvas id="flight" tabindex="-1"></canvas>
+  <div id="hud"></div>
+  <button id="resume" style="position:relative">Fly</button>
+  <script type="module">
+    import '../../src/base.css'
+    import '../../src/ui/menu.css'
+    import { PerspectiveCamera } from 'three'
+    import { FlightControls } from '../../src/input'
+    import { loadPreferences } from '../../src/preferences'
+    import { ChaseCamera } from '../../src/render/camera'
+    import { Simulation } from '../../src/sim'
+    import { TutorialFlight } from '../../src/tutorial/flight'
+    import { Hud } from '../../src/ui/hud'
+
+    // Real flight input and HUD with an explicit physics clock. No GPU is required.
+    const sim = new Simulation(12345)
+    const localId = sim.join({ name: 'Test', ship: 0 })
+    const pilot = sim.state.pilots[localId]
+    const { settings } = loadPreferences()
+    const hud = new Hud(document.getElementById('hud'))
+    const camera = new PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 10000)
+    const chase = new ChaseCamera()
+    const lesson = new TutorialFlight({ name: 'Test', ship: 0 })
+    function draw(events = [], room, practice = false, paused = false) {
+      const state = practice ? lesson.state : sim.state
+      const tutorial = practice ? lesson.progress : undefined
+      const frame = { state, localId, dt: 1 / 60, settings, events, paused, tutorial }
+      chase.update(camera, frame, 10)
+      hud.play(frame, camera, controls.scores, room)
+    }
+    const resume = document.getElementById('resume')
+    function pause() {
+      controls.stop()
+      hud.hide()
+      resume.hidden = false
+    }
+    const controls = new FlightControls(document.getElementById('flight'), settings, pause,
+      () => { settings.cockpit = !settings.cockpit })
+    resume.onclick = () => {
+      resume.hidden = true
+      controls.resume(pilot)
+      draw([])
+    }
+    window.flightTest = {
+      controls,
+      draw,
+      sim,
+      hud,
+      lesson,
+      state: sim.state,
+      sample: () => controls.sample(pilot, 1 / 60),
+      step(input = this.sample()) {
+        if (input) sim.input(localId, input)
+        draw(sim.step(1 / 60))
+      },
+      pilot,
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1888 @@
+{
+  "authority": {
+    "stamp": 1797072652017.4,
+    "time": 637.8333333330819,
+    "left": 0,
+    "scores": [
+      500,
+      442
+    ],
+    "seed": 1436631047,
+    "fractures": [
+      337,
+      309
+    ],
+    "balance": 18025,
+    "earned": 18025,
+    "closes": [],
+    "peers": [
+      {
+        "id": 0,
+        "name": "Dusk",
+        "ship": 0,
+        "earned": 18025,
+        "kills": 17,
+        "mined": 168,
+        "hotMined": 36,
+        "deaths": 12
+      },
+      {
+        "id": 20,
+        "name": "Dawn",
+        "ship": 4,
+        "earned": 16500,
+        "kills": 13,
+        "mined": 148,
+        "hotMined": 19,
+        "deaths": 13
+      }
+    ],
+    "allCredits": [
+      18025,
+      0,
+      3950,
+      0,
+      0,
+      0,
+      4000,
+      0,
+      0,
+      0,
+      3200,
+      0,
+      0,
+      0,
+      3650,
+      0,
+      0,
+      0,
+      3050,
+      0,
+      16500,
+      0,
+      3825,
+      0,
+      0,
+      0,
+      3425,
+      0,
+      0,
+      0,
+      2650,
+      0,
+      0,
+      0,
+      3450,
+      0,
+      0,
+      0,
+      4050,
+      0
+    ]
+  },
+  "guest": {
+    "stamp": 1797072652017.5,
+    "time": 637.8333129882812,
+    "left": 0,
+    "scores": [
+      500,
+      442
+    ],
+    "seed": 1436631047,
+    "fractures": [
+      337,
+      309
+    ],
+    "balance": 16500,
+    "earned": 16500,
+    "closes": [],
+    "peers": [
+      {
+        "id": 0,
+        "name": "Dusk",
+        "ship": 0,
+        "earned": 18025,
+        "kills": 17,
+        "mined": 168,
+        "hotMined": 36,
+        "deaths": 12
+      },
+      {
+        "id": 20,
+        "name": "Dawn",
+        "ship": 4,
+        "earned": 16500,
+        "kills": 13,
+        "mined": 148,
+        "hotMined": 19,
+        "deaths": 13
+      }
+    ],
+    "allCredits": [
+      18025,
+      0,
+      3950,
+      0,
+      0,
+      0,
+      4000,
+      0,
+      0,
+      0,
+      3200,
+      0,
+      0,
+      0,
+      3650,
+      0,
+      0,
+      0,
+      3050,
+      0,
+      16500,
+      0,
+      3825,
+      0,
+      0,
+      0,
+      3425,
+      0,
+      0,
+      0,
+      2650,
+      0,
+      0,
+      0,
+      3450,
+      0,
+      0,
+      0,
+      4050,
+      0
+    ]
+  },
+  "a": {
+    "events": {
+      "hit": 9974,
+      "mine": 646,
+      "pulse": 10107,
+      "shield": 1128,
+      "kill": 732,
+      "collision": 58,
+      "spawn": 728
+    },
+    "scores": [
+      500,
+      442
+    ],
+    "elapsed": 637.84279999993,
+    "retreat": [
+      {
+        "slot": 20,
+        "time": 21.58333333333339,
+        "gap": 831,
+        "boost": false,
+        "flight": 9.63
+      },
+      {
+        "slot": 0,
+        "time": 49.78333333333179,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.9
+      },
+      {
+        "slot": 20,
+        "time": 51.549999999998356,
+        "gap": 782,
+        "boost": true,
+        "flight": 5.28
+      },
+      {
+        "slot": 20,
+        "time": 100.98333333332889,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.95
+      },
+      {
+        "slot": 0,
+        "time": 106.93333333332855,
+        "gap": 782,
+        "boost": true,
+        "flight": 5.27
+      },
+      {
+        "slot": 0,
+        "time": 159.3833333333523,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.9
+      },
+      {
+        "slot": 20,
+        "time": 162.2166666666879,
+        "gap": 782,
+        "boost": true,
+        "flight": 5.28
+      },
+      {
+        "slot": 20,
+        "time": 203.7333333333876,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.93
+      },
+      {
+        "slot": 0,
+        "time": 211.2833333333936,
+        "gap": 782,
+        "boost": true,
+        "flight": 5.27
+      },
+      {
+        "slot": 20,
+        "time": 251.0666666667586,
+        "gap": 782,
+        "boost": true,
+        "flight": 5.3
+      },
+      {
+        "slot": 0,
+        "time": 255.53333333342883,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.9
+      },
+      {
+        "slot": 0,
+        "time": 309.5666666667138,
+        "gap": 782,
+        "boost": true,
+        "flight": 5.27
+      },
+      {
+        "slot": 20,
+        "time": 319.85000000003777,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.95
+      },
+      {
+        "slot": 20,
+        "time": 354.5166666666729,
+        "gap": 782,
+        "boost": true,
+        "flight": 5.3
+      },
+      {
+        "slot": 0,
+        "time": 363.26666666666495,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.9
+      },
+      {
+        "slot": 20,
+        "time": 414.74999999995146,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.93
+      },
+      {
+        "slot": 0,
+        "time": 415.06666666661783,
+        "gap": 799,
+        "boost": true,
+        "flight": 5.48
+      },
+      {
+        "slot": 20,
+        "time": 457.2166666665795,
+        "gap": 782,
+        "boost": true,
+        "flight": 5.27
+      },
+      {
+        "slot": 0,
+        "time": 457.9333333332455,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.9
+      },
+      {
+        "slot": 20,
+        "time": 515.4333333331932,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.97
+      },
+      {
+        "slot": 0,
+        "time": 522.7999999998532,
+        "gap": 799,
+        "boost": true,
+        "flight": 5.48
+      },
+      {
+        "slot": 20,
+        "time": 558.9333333331537,
+        "gap": 782,
+        "boost": true,
+        "flight": 5.3
+      },
+      {
+        "slot": 0,
+        "time": 582.7166666664654,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.9
+      },
+      {
+        "slot": 0,
+        "time": 613.6333333331039,
+        "gap": 782,
+        "boost": true,
+        "flight": 5.28
+      },
+      {
+        "slot": 20,
+        "time": 621.1666666664304,
+        "gap": 782,
+        "boost": false,
+        "flight": 8.97
+      }
+    ],
+    "frames": 39865,
+    "clockReversals": 0
+  },
+  "b": {
+    "events": {
+      "hit": 9974,
+      "mine": 646,
+      "pulse": 10107,
+      "shield": 1128,
+      "kill": 732,
+      "collision": 58,
+      "spawn": 728
+    },
+    "scores": [
+      500,
+      442
+    ],
+    "elapsed": 637.8594999999442,
+    "retreat": [
+      {
+        "slot": 20,
+        "time": 21.58333396911621,
+        "gap": 831,
+        "boost": false
+      },
+      {
+        "slot": 0,
+        "time": 49.78333282470703,
+        "gap": 782,
+        "boost": false
+      },
+      {
+        "slot": 20,
+        "time": 51.54999923706055,
+        "gap": 0,
+        "boost": true
+      },
+      {
+        "slot": 20,
+        "time": 100.98332977294922,
+        "gap": 782,
+        "boost": false
+      },
+      {
+        "slot": 0,
+        "time": 106.93333435058594,
+        "gap": 782,
+        "boost": true
+      },
+      {
+        "slot": 0,
+        "time": 159.38333129882812,
+        "gap": 0,
+        "boost": false
+      },
+      {
+        "slot": 20,
+        "time": 162.21665954589844,
+        "gap": 0,
+        "boost": true
+      },
+      {
+        "slot": 20,
+        "time": 203.73333740234375,
+        "gap": 0,
+        "boost": false
+      },
+      {
+        "slot": 0,
+        "time": 211.28334045410156,
+        "gap": 0,
+        "boost": true
+      },
+      {
+        "slot": 20,
+        "time": 251.06666564941406,
+        "gap": 0,
+        "boost": true
+      },
+      {
+        "slot": 0,
+        "time": 255.53334045410156,
+        "gap": 0,
+        "boost": false
+      },
+      {
+        "slot": 0,
+        "time": 309.5666809082031,
+        "gap": 0,
+        "boost": true
+      },
+      {
+        "slot": 20,
+        "time": 319.8500061035156,
+        "gap": 782,
+        "boost": false
+      },
+      {
+        "slot": 20,
+        "time": 354.51666259765625,
+        "gap": 782,
+        "boost": true
+      },
+      {
+        "slot": 0,
+        "time": 363.26666259765625,
+        "gap": 782,
+        "boost": false
+      },
+      {
+        "slot": 20,
+        "time": 414.75,
+        "gap": 0,
+        "boost": false
+      },
+      {
+        "slot": 0,
+        "time": 415.0666809082031,
+        "gap": 0,
+        "boost": true
+      },
+      {
+        "slot": 20,
+        "time": 457.2166748046875,
+        "gap": 782,
+        "boost": true
+      },
+      {
+        "slot": 0,
+        "time": 457.9333190917969,
+        "gap": 0,
+        "boost": false
+      },
+      {
+        "slot": 20,
+        "time": 515.433349609375,
+        "gap": 782,
+        "boost": false
+      },
+      {
+        "slot": 0,
+        "time": 522.7999877929688,
+        "gap": 0,
+        "boost": true
+      },
+      {
+        "slot": 20,
+        "time": 558.933349609375,
+        "gap": 0,
+        "boost": true
+      },
+      {
+        "slot": 0,
+        "time": 582.7166748046875,
+        "gap": 782,
+        "boost": false
+      },
+      {
+        "slot": 0,
+        "time": 613.6333618164062,
+        "gap": 781,
+        "boost": true
+      },
+      {
+        "slot": 20,
+        "time": 621.1666870117188,
+        "gap": 0,
+        "boost": false
+      }
+    ],
+    "frames": 39866,
+    "clockReversals": 0
+  },
+  "channels": [
+    {
+      "label": "control",
+      "sent": 437741,
+      "received": 117,
+      "messagesSent": 7981,
+      "messagesReceived": 1
+    },
+    {
+      "label": "live",
+      "sent": 23317216,
+      "received": 269892,
+      "messagesSent": 9568,
+      "messagesReceived": 14994
+    }
+  ],
+  "drift": {
+    "medianMs": 7.685856059319576,
+    "p95Ms": 19.454313406291476,
+    "maxMs": 35.00055750327823
+  },
+  "bytesPerSecond": 37243,
+  "inputBytesPerSecond": 423,
+  "receipts": [
+    {
+      "bought": true,
+      "equipped": true,
+      "upgraded": true,
+      "balance": 16725
+    },
+    {
+      "bought": true,
+      "equipped": true,
+      "upgraded": true,
+      "balance": 15200
+    }
+  ],
+  "snapshots": [
+    {
+      "time": 1.0000000000000013,
+      "scores": [
+        0,
+        0
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 0,
+          "kills": 0,
+          "mined": 0,
+          "hotMined": 0,
+          "deaths": 0
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 0,
+          "kills": 0,
+          "mined": 0,
+          "hotMined": 0,
+          "deaths": 0
+        }
+      ],
+      "clockMs": 7.099890470503487
+    },
+    {
+      "time": 16.066666666667036,
+      "scores": [
+        19,
+        16
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 650,
+          "kills": 0,
+          "mined": 6,
+          "hotMined": 3,
+          "deaths": 0
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 725,
+          "kills": 0,
+          "mined": 7,
+          "hotMined": 1,
+          "deaths": 0
+        }
+      ],
+      "clockMs": 17.499647934862992
+    },
+    {
+      "time": 31.166666666666178,
+      "scores": [
+        40,
+        20
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 1350,
+          "kills": 0,
+          "mined": 13,
+          "hotMined": 5,
+          "deaths": 0
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 875,
+          "kills": 0,
+          "mined": 8,
+          "hotMined": 1,
+          "deaths": 1
+        }
+      ],
+      "clockMs": 1.0329519117794348
+    },
+    {
+      "time": 46.23333333333199,
+      "scores": [
+        51,
+        22
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 1475,
+          "kills": 0,
+          "mined": 14,
+          "hotMined": 5,
+          "deaths": 0
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 875,
+          "kills": 1,
+          "mined": 8,
+          "hotMined": 1,
+          "deaths": 1
+        }
+      ],
+      "clockMs": 3.9338908606268888
+    },
+    {
+      "time": 61.31666666666447,
+      "scores": [
+        54,
+        39
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 1575,
+          "kills": 0,
+          "mined": 15,
+          "hotMined": 5,
+          "deaths": 1
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 1025,
+          "kills": 1,
+          "mined": 9,
+          "hotMined": 1,
+          "deaths": 2
+        }
+      ],
+      "clockMs": 15.866157971035022
+    },
+    {
+      "time": 76.43333333333028,
+      "scores": [
+        75,
+        52
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 2475,
+          "kills": 0,
+          "mined": 24,
+          "hotMined": 6,
+          "deaths": 1
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 1925,
+          "kills": 1,
+          "mined": 18,
+          "hotMined": 1,
+          "deaths": 2
+        }
+      ],
+      "clockMs": 0.9691609908443297
+    },
+    {
+      "time": 91.68333333332941,
+      "scores": [
+        89,
+        62
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 3025,
+          "kills": 2,
+          "mined": 28,
+          "hotMined": 6,
+          "deaths": 1
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 2325,
+          "kills": 1,
+          "mined": 22,
+          "hotMined": 1,
+          "deaths": 2
+        }
+      ],
+      "clockMs": 0.098836259102427
+    },
+    {
+      "time": 106.73333333332856,
+      "scores": [
+        96,
+        64
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 3150,
+          "kills": 5,
+          "mined": 29,
+          "hotMined": 6,
+          "deaths": 2
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 2325,
+          "kills": 1,
+          "mined": 22,
+          "hotMined": 1,
+          "deaths": 3
+        }
+      ],
+      "clockMs": 8.501066133182235
+    },
+    {
+      "time": 121.8333333333277,
+      "scores": [
+        113,
+        74
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 3675,
+          "kills": 5,
+          "mined": 34,
+          "hotMined": 6,
+          "deaths": 2
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 2850,
+          "kills": 1,
+          "mined": 27,
+          "hotMined": 1,
+          "deaths": 3
+        }
+      ],
+      "clockMs": 9.832413718763291
+    },
+    {
+      "time": 136.8833333333344,
+      "scores": [
+        132,
+        86
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 4475,
+          "kills": 5,
+          "mined": 42,
+          "hotMined": 6,
+          "deaths": 2
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 3600,
+          "kills": 1,
+          "mined": 34,
+          "hotMined": 1,
+          "deaths": 3
+        }
+      ],
+      "clockMs": 21.498112001946538
+    },
+    {
+      "time": 151.98333333334642,
+      "scores": [
+        143,
+        89
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 4475,
+          "kills": 6,
+          "mined": 42,
+          "hotMined": 6,
+          "deaths": 2
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 3625,
+          "kills": 2,
+          "mined": 34,
+          "hotMined": 1,
+          "deaths": 3
+        }
+      ],
+      "clockMs": 2.4363362522549323
+    },
+    {
+      "time": 167.1166666666918,
+      "scores": [
+        159,
+        103
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 4725,
+          "kills": 6,
+          "mined": 44,
+          "hotMined": 6,
+          "deaths": 3
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 3975,
+          "kills": 3,
+          "mined": 37,
+          "hotMined": 1,
+          "deaths": 4
+        }
+      ],
+      "clockMs": 1.5383707933508504
+    },
+    {
+      "time": 182.21666666670382,
+      "scores": [
+        167,
+        114
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 5425,
+          "kills": 6,
+          "mined": 51,
+          "hotMined": 6,
+          "deaths": 3
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 4675,
+          "kills": 3,
+          "mined": 44,
+          "hotMined": 3,
+          "deaths": 4
+        }
+      ],
+      "clockMs": 13.893123430601236
+    },
+    {
+      "time": 197.30000000004915,
+      "scores": [
+        178,
+        130
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 5725,
+          "kills": 7,
+          "mined": 54,
+          "hotMined": 6,
+          "deaths": 3
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 5025,
+          "kills": 4,
+          "mined": 46,
+          "hotMined": 5,
+          "deaths": 4
+        }
+      ],
+      "clockMs": 1.0594482913488719
+    },
+    {
+      "time": 212.3666666667278,
+      "scores": [
+        182,
+        137
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 5950,
+          "kills": 8,
+          "mined": 56,
+          "hotMined": 8,
+          "deaths": 4
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 5100,
+          "kills": 4,
+          "mined": 46,
+          "hotMined": 5,
+          "deaths": 5
+        }
+      ],
+      "clockMs": 4.660514336389042
+    },
+    {
+      "time": 227.43333333340647,
+      "scores": [
+        201,
+        148
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 6475,
+          "kills": 8,
+          "mined": 61,
+          "hotMined": 8,
+          "deaths": 4
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 5875,
+          "kills": 4,
+          "mined": 53,
+          "hotMined": 5,
+          "deaths": 5
+        }
+      ],
+      "clockMs": 19.43856605526753
+    },
+    {
+      "time": 242.50000000008512,
+      "scores": [
+        211,
+        159
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 7200,
+          "kills": 8,
+          "mined": 68,
+          "hotMined": 8,
+          "deaths": 4
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 6400,
+          "kills": 4,
+          "mined": 58,
+          "hotMined": 5,
+          "deaths": 5
+        }
+      ],
+      "clockMs": 12.53735343051494
+    },
+    {
+      "time": 257.61666666676103,
+      "scores": [
+        214,
+        161
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 7200,
+          "kills": 8,
+          "mined": 68,
+          "hotMined": 8,
+          "deaths": 5
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 6425,
+          "kills": 4,
+          "mined": 58,
+          "hotMined": 5,
+          "deaths": 6
+        }
+      ],
+      "clockMs": 9.221077427253931
+    },
+    {
+      "time": 272.70000000008065,
+      "scores": [
+        220,
+        191
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 7650,
+          "kills": 8,
+          "mined": 72,
+          "hotMined": 8,
+          "deaths": 5
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 7125,
+          "kills": 4,
+          "mined": 63,
+          "hotMined": 10,
+          "deaths": 6
+        }
+      ],
+      "clockMs": 1.7808106751913328
+    },
+    {
+      "time": 287.85000000006687,
+      "scores": [
+        231,
+        210
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 8550,
+          "kills": 8,
+          "mined": 81,
+          "hotMined": 8,
+          "deaths": 5
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 7875,
+          "kills": 4,
+          "mined": 70,
+          "hotMined": 10,
+          "deaths": 6
+        }
+      ],
+      "clockMs": 1.4189942551665808
+    },
+    {
+      "time": 302.9333333333865,
+      "scores": [
+        246,
+        220
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 8650,
+          "kills": 8,
+          "mined": 82,
+          "hotMined": 8,
+          "deaths": 5
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 7875,
+          "kills": 5,
+          "mined": 70,
+          "hotMined": 10,
+          "deaths": 6
+        }
+      ],
+      "clockMs": 15.497916685047585
+    },
+    {
+      "time": 318.06666666670606,
+      "scores": [
+        250,
+        230
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 8800,
+          "kills": 8,
+          "mined": 83,
+          "hotMined": 9,
+          "deaths": 6
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 8475,
+          "kills": 5,
+          "mined": 76,
+          "hotMined": 10,
+          "deaths": 7
+        }
+      ],
+      "clockMs": 30.496077458391028
+    },
+    {
+      "time": 333.1666666666923,
+      "scores": [
+        276,
+        231
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 9800,
+          "kills": 8,
+          "mined": 92,
+          "hotMined": 18,
+          "deaths": 6
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 8575,
+          "kills": 5,
+          "mined": 77,
+          "hotMined": 10,
+          "deaths": 7
+        }
+      ],
+      "clockMs": 1.672721332137371
+    },
+    {
+      "time": 348.25000000001194,
+      "scores": [
+        286,
+        241
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 10175,
+          "kills": 8,
+          "mined": 95,
+          "hotMined": 20,
+          "deaths": 6
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 9125,
+          "kills": 5,
+          "mined": 82,
+          "hotMined": 10,
+          "deaths": 7
+        }
+      ],
+      "clockMs": 18.774755823597843
+    },
+    {
+      "time": 363.3166666666649,
+      "scores": [
+        301,
+        243
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 10375,
+          "kills": 8,
+          "mined": 97,
+          "hotMined": 22,
+          "deaths": 7
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 9275,
+          "kills": 5,
+          "mined": 83,
+          "hotMined": 10,
+          "deaths": 8
+        }
+      ],
+      "clockMs": 0.9414226196568052
+    },
+    {
+      "time": 378.41666666665117,
+      "scores": [
+        312,
+        262
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 10725,
+          "kills": 8,
+          "mined": 100,
+          "hotMined": 22,
+          "deaths": 7
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 9975,
+          "kills": 5,
+          "mined": 90,
+          "hotMined": 10,
+          "deaths": 8
+        }
+      ],
+      "clockMs": 15.689973926142102
+    },
+    {
+      "time": 393.51666666663743,
+      "scores": [
+        321,
+        281
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 11425,
+          "kills": 8,
+          "mined": 107,
+          "hotMined": 22,
+          "deaths": 7
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 10750,
+          "kills": 5,
+          "mined": 97,
+          "hotMined": 10,
+          "deaths": 8
+        }
+      ],
+      "clockMs": 20.329166542060648
+    },
+    {
+      "time": 408.59999999995705,
+      "scores": [
+        328,
+        293
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 11425,
+          "kills": 9,
+          "mined": 107,
+          "hotMined": 22,
+          "deaths": 7
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 10750,
+          "kills": 7,
+          "mined": 97,
+          "hotMined": 10,
+          "deaths": 8
+        }
+      ],
+      "clockMs": 1.7878418398349822
+    },
+    {
+      "time": 423.64999999994336,
+      "scores": [
+        332,
+        296
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 11625,
+          "kills": 9,
+          "mined": 109,
+          "hotMined": 22,
+          "deaths": 8
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 10850,
+          "kills": 7,
+          "mined": 98,
+          "hotMined": 10,
+          "deaths": 9
+        }
+      ],
+      "clockMs": 30.06870132388667
+    },
+    {
+      "time": 438.7499999999296,
+      "scores": [
+        353,
+        313
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 12525,
+          "kills": 9,
+          "mined": 118,
+          "hotMined": 22,
+          "deaths": 8
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 11525,
+          "kills": 7,
+          "mined": 104,
+          "hotMined": 11,
+          "deaths": 9
+        }
+      ],
+      "clockMs": 0.19995110150284745
+    },
+    {
+      "time": 453.83333333324924,
+      "scores": [
+        356,
+        322
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 12725,
+          "kills": 9,
+          "mined": 120,
+          "hotMined": 22,
+          "deaths": 8
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 11650,
+          "kills": 8,
+          "mined": 105,
+          "hotMined": 11,
+          "deaths": 9
+        }
+      ],
+      "clockMs": 5.947721485934835
+    },
+    {
+      "time": 468.9333333332355,
+      "scores": [
+        367,
+        324
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 12775,
+          "kills": 9,
+          "mined": 120,
+          "hotMined": 22,
+          "deaths": 9
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 11850,
+          "kills": 8,
+          "mined": 107,
+          "hotMined": 11,
+          "deaths": 10
+        }
+      ],
+      "clockMs": 2.6020344312200905
+    },
+    {
+      "time": 484.0166666665551,
+      "scores": [
+        383,
+        339
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 13500,
+          "kills": 9,
+          "mined": 127,
+          "hotMined": 23,
+          "deaths": 9
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 12750,
+          "kills": 8,
+          "mined": 116,
+          "hotMined": 11,
+          "deaths": 10
+        }
+      ],
+      "clockMs": 16.39607758550801
+    },
+    {
+      "time": 499.0833333332081,
+      "scores": [
+        396,
+        352
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 14200,
+          "kills": 11,
+          "mined": 133,
+          "hotMined": 23,
+          "deaths": 9
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 13275,
+          "kills": 8,
+          "mined": 121,
+          "hotMined": 11,
+          "deaths": 10
+        }
+      ],
+      "clockMs": 10.910319135673944
+    },
+    {
+      "time": 514.1666666665277,
+      "scores": [
+        402,
+        361
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 14400,
+          "kills": 14,
+          "mined": 135,
+          "hotMined": 25,
+          "deaths": 9
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 13400,
+          "kills": 8,
+          "mined": 121,
+          "hotMined": 11,
+          "deaths": 11
+        }
+      ],
+      "clockMs": 0.5422524413252177
+    },
+    {
+      "time": 529.2499999998473,
+      "scores": [
+        414,
+        365
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 14750,
+          "kills": 14,
+          "mined": 138,
+          "hotMined": 27,
+          "deaths": 10
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 13500,
+          "kills": 8,
+          "mined": 122,
+          "hotMined": 11,
+          "deaths": 11
+        }
+      ],
+      "clockMs": 1.8251464032018703
+    },
+    {
+      "time": 544.3166666665003,
+      "scores": [
+        436,
+        377
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 15550,
+          "kills": 14,
+          "mined": 146,
+          "hotMined": 27,
+          "deaths": 10
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 14300,
+          "kills": 8,
+          "mined": 130,
+          "hotMined": 11,
+          "deaths": 11
+        }
+      ],
+      "clockMs": 1.6414712592904834
+    },
+    {
+      "time": 559.4333333331532,
+      "scores": [
+        445,
+        381
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 15550,
+          "kills": 16,
+          "mined": 146,
+          "hotMined": 27,
+          "deaths": 10
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 14300,
+          "kills": 10,
+          "mined": 130,
+          "hotMined": 11,
+          "deaths": 12
+        }
+      ],
+      "clockMs": 3.0536786132415727
+    },
+    {
+      "time": 574.5333333331395,
+      "scores": [
+        465,
+        390
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 16250,
+          "kills": 16,
+          "mined": 152,
+          "hotMined": 33,
+          "deaths": 10
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 14725,
+          "kills": 10,
+          "mined": 133,
+          "hotMined": 13,
+          "deaths": 12
+        }
+      ],
+      "clockMs": 4.103971476561128
+    },
+    {
+      "time": 589.5833333331258,
+      "scores": [
+        472,
+        405
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 16675,
+          "kills": 16,
+          "mined": 155,
+          "hotMined": 36,
+          "deaths": 11
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 15600,
+          "kills": 10,
+          "mined": 140,
+          "hotMined": 13,
+          "deaths": 12
+        }
+      ],
+      "clockMs": 19.454313406291476
+    },
+    {
+      "time": 604.683333333112,
+      "scores": [
+        482,
+        417
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 16800,
+          "kills": 16,
+          "mined": 156,
+          "hotMined": 36,
+          "deaths": 11
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 15825,
+          "kills": 12,
+          "mined": 142,
+          "hotMined": 13,
+          "deaths": 12
+        }
+      ],
+      "clockMs": 0.11612977857930673
+    },
+    {
+      "time": 619.7666666664317,
+      "scores": [
+        486,
+        424
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 16800,
+          "kills": 17,
+          "mined": 156,
+          "hotMined": 36,
+          "deaths": 12
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 16125,
+          "kills": 13,
+          "mined": 145,
+          "hotMined": 16,
+          "deaths": 13
+        }
+      ],
+      "clockMs": 0.46676401640070253
+    },
+    {
+      "time": 634.8499999997513,
+      "scores": [
+        498,
+        434
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 17825,
+          "kills": 17,
+          "mined": 166,
+          "hotMined": 36,
+          "deaths": 12
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 16275,
+          "kills": 13,
+          "mined": 146,
+          "hotMined": 17,
+          "deaths": 13
+        }
+      ],
+      "clockMs": 0.84965788282625
+    },
+    {
+      "time": 637.8333333330819,
+      "scores": [
+        500,
+        442
+      ],
+      "pilots": [
+        {
+          "id": 0,
+          "name": "Dusk",
+          "ship": 0,
+          "earned": 18025,
+          "kills": 17,
+          "mined": 168,
+          "hotMined": 36,
+          "deaths": 12
+        },
+        {
+          "id": 20,
+          "name": "Dawn",
+          "ship": 4,
+          "earned": 16500,
+          "kills": 13,
+          "mined": 148,
+          "hotMined": 19,
+          "deaths": 13
+        }
+      ],
+      "clockMs": 15.050537359896225
+    }
+  ]
+}

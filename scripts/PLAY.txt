@@ -1,0 +1,139 @@
+BELTBREAKERS
+Flight guide
+
+Start the game
+
+1. Use a computer with Node.js 22.18 or later. Extract the complete ZIP.
+2. Open a terminal in the BELTBREAKERS folder. Run this command.
+
+   node server/start.mjs
+
+3. Keep the terminal open. Open http://localhost:4173/ in a browser with
+   hardware acceleration and WebGL 2. The game includes all flight assets.
+4. Choose Single Player to start with 39 AI pilots. Use the arrows beside
+   your ship to change teams. Press H at the title screen for the controls.
+
+First flight
+
+Before your first match, select Start tutorial or Skip tutorial. Practice
+in your selected ship. Break a big asteroid, mine a chip, collect a bounty,
+fly back to the belt and mine blue ore in the hot zone. These five steps
+pay $900K in practice only. Your career balance stays the same.
+
+Press T to recenter your ship. Your target stays damaged. In the duel,
+T also stops the rival. Press Esc to pause or leave the tutorial.
+Press K or select Skip tutorial to go straight to your chosen match.
+If you opened an invitation, the game keeps your room code.
+
+You can practice again from the Flight guide. When you finish, select
+Start solo or return to the guide.
+
+Play with friends on the same network
+
+Only one computer needs to run the command. By default, the server listens
+on all network interfaces. Use a trusted network. Open the LAN game
+address printed in the terminal on each computer, including the host.
+
+1. The host selects Multiplayer and then Host match. On the Preflight
+   screen, select Copy invite or share the six-character room code.
+2. Other pilots open the link or enter the code under Multiplayer.
+   Choose a ship and select Join. Each side can have up to 20 pilots.
+3. The host selects Start match to start the clock. AI pilots take all
+   empty seats. Other pilots can join during play. Press Esc to see the
+   invite again. Keep the host tab active while the match runs.
+4. Open the Hangar in the flight menu or after the round to change
+   ships on the same team. The match continues while the menu is open.
+   Guests can select Ready to tell the host they are ready to fly.
+   Opening the Hangar clears Ready. The host can select Rematch at
+   any time, even if some guests have not selected Ready.
+
+The room closes when the host leaves. Press Ctrl+C in the terminal to
+stop the server.
+
+Win the race
+
+The first team to $100 million wins. If both teams reach the goal on the
+same hit, the team with more cash wins. After 30 minutes, the team with
+more cash wins even if neither team reached the goal. Equal totals give
+a draw. Mining, assists and bounties all count toward your team total.
+
+Mine asteroids
+
+Hold the cutter on a rock within 320 m. You can fire from any zone.
+The pilot who breaks the rock gets the final hit. Each other pilot
+who helped cut that rock earns $25,000 when it breaks.
+
+  Final hit                  Base cash     Blue ore     Hot zone    Both
+  Standard asteroid           $100,000     $300,000     $200,000    $600,000
+  Big asteroid                $200,000     $600,000     $400,000  $1,200,000
+  Chip                         $60,000     $180,000     $120,000    $360,000
+
+Big asteroids split into two or three chips. Mine the chips separately.
+Glowing blue ore pays triple. Chips from a blue asteroid also pay triple.
+When the original rock returns, look for blue ore elsewhere in its cluster.
+Rocks under two gold chevrons pay double. The rock must be in the hot
+zone when it breaks. Your ship can be outside. Both bonuses apply only
+to the final hit. Blue ore in the hot zone pays six times the base cash.
+
+The hot zone moves between clusters in the combat zone. Hot bonus shows
+the extra cash each team earned at this stop. Five seconds before the
+zone moves, Next and a dashed ring on the radar show its destination.
+
+Collect bounties
+
+A gold cube beside a red diamond marks a rival miner. Red ticks mark
+your last attacker. On the radar, up is forward. A ship above its line
+is higher than you. A ship below its line is lower.
+
+Cutters damage ships. Pulses do more damage but cannot mine rocks.
+Destroy a rival ship to collect its bounty. The rival keeps all cash
+already earned.
+
+Each ship starts with a $10,000 bounty. Each final hit on a rock adds
+$10,000 to that ship's bounty. After four rocks it stays at $50,000.
+When your ship is destroyed, you relaunch in the No Man Zone with a new
+$10,000 bounty. Follow the blue marker back to the combat zone.
+
+Keep your career
+
+Earned shows your total for this round. The Hangar shows the cash you
+can spend. You keep your earnings even if you leave early. Earn cash
+and stay until your team wins to get a personal $1 million bonus. This
+bonus does not count toward the team total.
+
+Press Esc and select Hangar to buy ships and upgrades during a match.
+Choose a ship on your team and select Equip. The flight menu shows the
+active ship and any changes in the queue. Changes take effect when you
+relaunch after a loss or start the next round. Purchases use your cash
+balance. They do not reduce team earnings or your total for the round.
+Solo play pauses in the Hangar. In multiplayer, your ship stays in play.
+
+Use the same browser profile and address each time to keep your progress.
+The browser stores your career on this device. Clearing site data removes it.
+To change devices or addresses, select your callsign on the title screen.
+Select Export career and keep beltbreakers-career.json. On the other device
+or address, select your callsign and Import career. Check both saves.
+Replace career overwrites the current fleet and cash with the backup.
+Cancel keeps your current save. If browser storage is off, export your
+career before you reload or close the page.
+
+Fly
+
+  Mouse or arrows      Steer
+  W / S                Thrust / reverse
+  A / D                Strafe left / right
+  Space / Ctrl or C    Rise / dive
+  Q / E                Roll
+  Shift                Boost
+  Left mouse or F      Cut an asteroid
+  Right mouse or R     Fire at a rival
+  V                    Switch between chase and cockpit views
+  Tab                  Hold to show standings
+  Esc                  Pause solo play or open the flight menu
+
+Release thrust and boost to brake. If you see the mouse pointer,
+move it to the edge of the screen to keep turning.
+On a touch screen, use the stick to move. Drag to steer. Hold Mine,
+Pulse or Boost to use each control. Tap the camera to change view.
+
+See dist/NOTICE.txt and dist/sky/credits.txt for art and software notices.

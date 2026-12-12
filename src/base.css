@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  background: #03070e;
+  color: #e8f4ff;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#flight, #hud, #menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#flight, #hud {
+  outline: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#flight.in-flight {
+  /* The browser hides this cursor while the mouse is locked. */
+  cursor: move;
+}
+
+#hud {
+  pointer-events: none;
+}
+
+#menu:empty, [hidden] {
+  display: none !important;
+}
+
+.flight-error {
+  position: fixed;
+  max-width: 32rem;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font: 1.125rem/1.5 system-ui, sans-serif;
+}
+
+.flight-error button {
+  display: block;
+  margin-top: 1.5rem;
+  padding: .6em 1.4em;
+  font: inherit;
+  color: #08101b;
+  background: #ff763f;
+  border: none;
+  cursor: pointer;
+}
+
+#flight-status.restoring {
+  top: max(env(safe-area-inset-top), 12px);
+  transform: translateX(-50%);
+  width: min(94vw, 40rem);
+  background: #08101bf5;
+  border-left: 2px solid #ff763f;
+  padding: .75rem;
+}
+
+#flight-status.restoring img { display: none }
